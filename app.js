@@ -12,4 +12,19 @@ if (toggle && nav) {
     toggle.textContent = "☰";
   }));
 }
-document.querySelector("#year").textContent = new Date().getFullYear();
+const year = document.querySelector("#year");
+if (year) year.textContent = new Date().getFullYear();
+document.querySelectorAll(".nav a").forEach(link => {
+  if (link.getAttribute("href") === location.pathname.split("/").pop()) link.classList.add("active");
+});
+const revealTargets = document.querySelectorAll("main section, .info-card, .category-card, .archive-item, .partner-box");
+revealTargets.forEach((el, i) => {
+  el.classList.add("reveal");
+  el.style.transitionDelay = (i % 4) * 75 + "ms";
+});
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+  }), {threshold:.12});
+  revealTargets.forEach(el => observer.observe(el));
+} else revealTargets.forEach(el => el.classList.add("visible"));
